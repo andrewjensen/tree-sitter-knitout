@@ -6,9 +6,7 @@
       "camelcase": "Knitout",
       "title": "Knitout",
       "scope": "source.knitout",
-      "file-types": [
-        "knitout"
-      ],
+      "file-types": ["knitout"],
       "injection-regex": "^knitout$",
       "class-name": "TreeSitterKnitout"
     }

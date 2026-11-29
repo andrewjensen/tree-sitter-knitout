@@ -1,0 +1,134 @@
+[
+  {
+    "type": "carriers_header",
+    "named": true,
+    "fields": {},
+    "children": {
+      "multiple": true,
+      "required": true,
+      "types": [
+        {
+          "type": "carrier",
+          "named": true
+        }
+      ]
+    }
+  },
+  {
+    "type": "comment_header",
+    "named": true,
+    "fields": {},
+    "children": {
+      "multiple": true,
+      "required": true,
+      "types": [
+        {
+          "type": "carriers_header",
+          "named": true
+        },
+        {
+          "type": "knitout_version_header",
+          "named": true
+        },
+        {
+          "type": "position_header",
+          "named": true
+        }
+      ]
+    }
+  },
+  {
+    "type": "knitout_version_header",
+    "named": true,
+    "fields": {},
+    "children": {
+      "multiple": false,
+      "required": true,
+      "types": [
+        {
+          "type": "version_number",
+          "named": true
+        }
+      ]
+    }
+  },
+  {
+    "type": "position_header",
+    "named": true,
+    "fields": {},
+    "children": {
+      "multiple": false,
+      "required": true,
+      "types": [
+        {
+          "type": "position",
+          "named": true
+        }
+      ]
+    }
+  },
+  {
+    "type": "program",
+    "named": true,
+    "root": true,
+    "fields": {},
+    "children": {
+      "multiple": false,
+      "required": true,
+      "types": [
+        {
+          "type": "comment_header",
+          "named": true
+        }
+      ]
+    }
+  },
+  {
+    "type": "\n",
+    "named": false
+  },
+  {
+    "type": ",",
+    "named": false
+  },
+  {
+    "type": "-",
+    "named": false
+  },
+  {
+    "type": ";",
+    "named": false
+  },
+  {
+    "type": ";!",
+    "named": false
+  },
+  {
+    "type": ";;",
+    "named": false
+  },
+  {
+    "type": "Carriers:",
+    "named": false
+  },
+  {
+    "type": "Position:",
+    "named": false
+  },
+  {
+    "type": "carrier",
+    "named": true
+  },
+  {
+    "type": "knitout",
+    "named": false
+  },
+  {
+    "type": "position",
+    "named": true
+  },
+  {
+    "type": "version_number",
+    "named": true
+  }
+]
