@@ -8,6 +8,13 @@
         {
           "type": "SYMBOL",
           "name": "comment_header"
+        },
+        {
+          "type": "REPEAT",
+          "content": {
+            "type": "SYMBOL",
+            "name": "operation"
+          }
         }
       ]
     },
@@ -256,6 +263,57 @@
     "gauge": {
       "type": "PATTERN",
       "value": "[0-9]+"
+    },
+    "operation": {
+      "type": "CHOICE",
+      "members": [
+        {
+          "type": "SYMBOL",
+          "name": "inhook_operation"
+        },
+        {
+          "type": "SYMBOL",
+          "name": "outhook_operation"
+        }
+      ]
+    },
+    "inhook_operation": {
+      "type": "SEQ",
+      "members": [
+        {
+          "type": "STRING",
+          "value": "inhook"
+        },
+        {
+          "type": "PATTERN",
+          "value": "[ \t]+"
+        },
+        {
+          "type": "SYMBOL",
+          "name": "carrier_set"
+        }
+      ]
+    },
+    "outhook_operation": {
+      "type": "SEQ",
+      "members": [
+        {
+          "type": "STRING",
+          "value": "outhook"
+        },
+        {
+          "type": "PATTERN",
+          "value": "[ \t]+"
+        },
+        {
+          "type": "SYMBOL",
+          "name": "carrier_set"
+        }
+      ]
+    },
+    "carrier_set": {
+      "type": "PATTERN",
+      "value": "[A-Za-z0-9]+"
     }
   },
   "extras": [
@@ -268,6 +326,8 @@
   "precedences": [],
   "externals": [],
   "inline": [],
-  "supertypes": [],
+  "supertypes": [
+    "operation"
+  ],
   "reserved": {}
 }

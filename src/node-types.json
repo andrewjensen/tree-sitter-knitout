@@ -1,5 +1,29 @@
 [
   {
+    "type": "operation",
+    "named": true,
+    "subtypes": [
+      {
+        "type": "inhook_operation",
+        "named": true
+      },
+      {
+        "type": "outhook_operation",
+        "named": true
+      }
+    ]
+  },
+  {
+    "type": "carrier",
+    "named": true,
+    "fields": {}
+  },
+  {
+    "type": "carrier_set",
+    "named": true,
+    "fields": {}
+  },
+  {
     "type": "carriers_header",
     "named": true,
     "fields": {},
@@ -66,6 +90,21 @@
     }
   },
   {
+    "type": "inhook_operation",
+    "named": true,
+    "fields": {},
+    "children": {
+      "multiple": false,
+      "required": true,
+      "types": [
+        {
+          "type": "carrier_set",
+          "named": true
+        }
+      ]
+    }
+  },
+  {
     "type": "knitout_version_header",
     "named": true,
     "fields": {},
@@ -96,6 +135,21 @@
     }
   },
   {
+    "type": "outhook_operation",
+    "named": true,
+    "fields": {},
+    "children": {
+      "multiple": false,
+      "required": true,
+      "types": [
+        {
+          "type": "carrier_set",
+          "named": true
+        }
+      ]
+    }
+  },
+  {
     "type": "position_header",
     "named": true,
     "fields": {},
@@ -116,11 +170,15 @@
     "root": true,
     "fields": {},
     "children": {
-      "multiple": false,
+      "multiple": true,
       "required": true,
       "types": [
         {
           "type": "comment_header",
+          "named": true
+        },
+        {
+          "type": "operation",
           "named": true
         }
       ]
@@ -172,8 +230,8 @@
     "named": false
   },
   {
-    "type": "carrier",
-    "named": true
+    "type": "inhook",
+    "named": false
   },
   {
     "type": "knitout",
@@ -182,6 +240,10 @@
   {
     "type": "machine_name",
     "named": true
+  },
+  {
+    "type": "outhook",
+    "named": false
   },
   {
     "type": "position",

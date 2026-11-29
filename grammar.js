@@ -15,8 +15,10 @@ const WHITESPACE = new RegExp("[ \t]+");
 export default grammar({
   name: "knitout",
 
+  supertypes: ($) => [$.operation],
+
   rules: {
-    program: ($) => seq($.comment_header),
+    program: ($) => seq($.comment_header, repeat($.operation)),
 
     comment_header: ($) =>
       seq(
@@ -80,6 +82,21 @@ export default grammar({
         NEWLINE,
       ),
     gauge: (_) => new RegExp("[0-9]+"),
+
+    // Operations
+    operation: ($) =>
+      choice(
+        // Full list of all operations
+        $.inhook_operation,
+        $.outhook_operation,
+      ),
+    inhook_operation: ($) => seq("inhook", WHITESPACE, $.carrier_set),
+    outhook_operation: ($) => seq("outhook", WHITESPACE, $.carrier_set),
+
+    // Abstract types used by operations
+
+    // TODO: double-check carrier sets, looks like they can be lists
+    carrier_set: (_) => new RegExp("[A-Za-z0-9]+"),
   },
 });
 
