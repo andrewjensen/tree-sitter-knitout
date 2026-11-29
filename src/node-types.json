@@ -27,11 +27,39 @@
           "named": true
         },
         {
+          "type": "gauge_header",
+          "named": true
+        },
+        {
           "type": "knitout_version_header",
           "named": true
         },
         {
+          "type": "machine_header",
+          "named": true
+        },
+        {
           "type": "position_header",
+          "named": true
+        }
+      ]
+    }
+  },
+  {
+    "type": "gauge",
+    "named": true,
+    "fields": {}
+  },
+  {
+    "type": "gauge_header",
+    "named": true,
+    "fields": {},
+    "children": {
+      "multiple": false,
+      "required": true,
+      "types": [
+        {
+          "type": "gauge",
           "named": true
         }
       ]
@@ -47,6 +75,21 @@
       "types": [
         {
           "type": "version_number",
+          "named": true
+        }
+      ]
+    }
+  },
+  {
+    "type": "machine_header",
+    "named": true,
+    "fields": {},
+    "children": {
+      "multiple": false,
+      "required": true,
+      "types": [
+        {
+          "type": "machine_name",
           "named": true
         }
       ]
@@ -84,6 +127,11 @@
     }
   },
   {
+    "type": "version_number",
+    "named": true,
+    "fields": {}
+  },
+  {
     "type": "\n",
     "named": false
   },
@@ -112,6 +160,14 @@
     "named": false
   },
   {
+    "type": "Gauge:",
+    "named": false
+  },
+  {
+    "type": "Machine:",
+    "named": false
+  },
+  {
     "type": "Position:",
     "named": false
   },
@@ -124,11 +180,11 @@
     "named": false
   },
   {
-    "type": "position",
+    "type": "machine_name",
     "named": true
   },
   {
-    "type": "version_number",
+    "type": "position",
     "named": true
   }
 ]

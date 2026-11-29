@@ -30,6 +30,14 @@
               {
                 "type": "SYMBOL",
                 "name": "position_header"
+              },
+              {
+                "type": "SYMBOL",
+                "name": "machine_header"
+              },
+              {
+                "type": "SYMBOL",
+                "name": "gauge_header"
               }
             ]
           }
@@ -190,6 +198,64 @@
     "position": {
       "type": "PATTERN",
       "value": "[A-Za-z]+"
+    },
+    "machine_header": {
+      "type": "SEQ",
+      "members": [
+        {
+          "type": "STRING",
+          "value": ";;"
+        },
+        {
+          "type": "STRING",
+          "value": "Machine:"
+        },
+        {
+          "type": "PATTERN",
+          "value": "[ \t]+"
+        },
+        {
+          "type": "SYMBOL",
+          "name": "machine_name"
+        },
+        {
+          "type": "STRING",
+          "value": "\n"
+        }
+      ]
+    },
+    "machine_name": {
+      "type": "PATTERN",
+      "value": "[A-Za-z0-9][A-Za-z0-9 ]+"
+    },
+    "gauge_header": {
+      "type": "SEQ",
+      "members": [
+        {
+          "type": "STRING",
+          "value": ";;"
+        },
+        {
+          "type": "STRING",
+          "value": "Gauge:"
+        },
+        {
+          "type": "PATTERN",
+          "value": "[ \t]+"
+        },
+        {
+          "type": "SYMBOL",
+          "name": "gauge"
+        },
+        {
+          "type": "STRING",
+          "value": "\n"
+        }
+      ]
+    },
+    "gauge": {
+      "type": "PATTERN",
+      "value": "[0-9]+"
     }
   },
   "extras": [

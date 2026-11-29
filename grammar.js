@@ -21,7 +21,15 @@ export default grammar({
     comment_header: ($) =>
       seq(
         $.knitout_version_header,
-        repeat(choice($.carriers_header, $.position_header)),
+        repeat(
+          choice(
+            // Other headers
+            $.carriers_header,
+            $.position_header,
+            $.machine_header,
+            $.gauge_header,
+          ),
+        ),
       ),
 
     // Version
@@ -50,8 +58,30 @@ export default grammar({
         NEWLINE,
       ),
     position: (_) => new RegExp("[A-Za-z]+"),
+
+    // Machine
+    machine_header: ($) =>
+      seq(
+        SIGIL_COMMENT_HEADER_LINE_START,
+        "Machine:",
+        WHITESPACE,
+        $.machine_name,
+        NEWLINE,
+      ),
+    machine_name: (_) => new RegExp("[A-Za-z0-9][A-Za-z0-9 ]+"),
+
+    // Gauge
+    gauge_header: ($) =>
+      seq(
+        SIGIL_COMMENT_HEADER_LINE_START,
+        "Gauge:",
+        WHITESPACE,
+        $.gauge,
+        NEWLINE,
+      ),
+    gauge: (_) => new RegExp("[0-9]+"),
   },
-}); // hello again
+});
 
 /**
  * @param {GrammarSymbols<"carrier">} $

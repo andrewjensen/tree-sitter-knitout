@@ -79,3 +79,48 @@ Position Keep
     (knitout_version_header
       (version_number))
     (position_header (position))))
+
+================================================================================
+Machine name
+================================================================================
+
+;!knitout-2
+;;Machine: SWG091N2
+
+--------------------------------------------------------------------------------
+
+(program
+  (comment_header
+    (knitout_version_header
+      (version_number))
+    (machine_header (machine_name))))
+
+================================================================================
+Machine name with spaces
+================================================================================
+
+;!knitout-2
+;;Machine: My cool machine
+
+--------------------------------------------------------------------------------
+
+(program
+  (comment_header
+    (knitout_version_header
+      (version_number))
+    (machine_header (machine_name))))
+
+================================================================================
+Gauge
+================================================================================
+
+;!knitout-2
+;;Gauge: 15
+
+--------------------------------------------------------------------------------
+
+(program
+  (comment_header
+    (knitout_version_header
+      (version_number))
+    (gauge_header (gauge))))
