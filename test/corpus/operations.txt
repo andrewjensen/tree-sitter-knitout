@@ -12,8 +12,9 @@ inhook 5
   (comment_header
     (knitout_version_header
       (version_number)))
-  (inhook_operation (carrier_set))
-)
+  (inhook_operation
+    (carrier_set
+      (carrier_name))))
 
 ================================================================================
 outhook
@@ -29,5 +30,67 @@ outhook 8
   (comment_header
     (knitout_version_header
       (version_number)))
-  (outhook_operation (carrier_set))
-)
+  (outhook_operation
+    (carrier_set
+      (carrier_name))))
+
+================================================================================
+knit, increasing number
+================================================================================
+
+;!knitout-2
+
+knit + f1 A
+
+--------------------------------------------------------------------------------
+
+(program
+  (comment_header
+    (knitout_version_header
+      (version_number)))
+  (knit_operation
+    (direction)
+    (needle)
+    (carrier_set
+      (carrier_name))))
+
+================================================================================
+knit, decreasing number
+================================================================================
+
+;!knitout-2
+
+knit - f2 B
+
+--------------------------------------------------------------------------------
+
+(program
+  (comment_header
+    (knitout_version_header
+      (version_number)))
+  (knit_operation
+    (direction)
+    (needle)
+    (carrier_set
+      (carrier_name))))
+
+================================================================================
+knit together
+================================================================================
+
+;!knitout-2
+
+knit + f14 A B
+
+--------------------------------------------------------------------------------
+
+(program
+  (comment_header
+    (knitout_version_header
+      (version_number)))
+  (knit_operation
+    (direction)
+    (needle)
+    (carrier_set
+      (carrier_name)
+      (carrier_name))))

@@ -87,16 +87,32 @@ export default grammar({
     operation: ($) =>
       choice(
         // Full list of all operations
+        $.knit_operation,
         $.inhook_operation,
         $.outhook_operation,
+      ),
+    knit_operation: ($) =>
+      seq(
+        "knit",
+        WHITESPACE,
+        $.direction,
+        WHITESPACE,
+        $.needle,
+        WHITESPACE,
+        $.carrier_set,
       ),
     inhook_operation: ($) => seq("inhook", WHITESPACE, $.carrier_set),
     outhook_operation: ($) => seq("outhook", WHITESPACE, $.carrier_set),
 
     // Abstract types used by operations
 
-    // TODO: double-check carrier sets, looks like they can be lists
-    carrier_set: (_) => new RegExp("[A-Za-z0-9]+"),
+    direction: (_) => new RegExp("[+-]"),
+
+    needle: (_) => new RegExp("(f|b|fs)?-?[0-9]+"),
+
+    carrier_set: ($) =>
+      seq($.carrier_name, repeat(seq(WHITESPACE, $.carrier_name))),
+    carrier_name: (_) => new RegExp("[^,; ]+"),
   },
 });
 

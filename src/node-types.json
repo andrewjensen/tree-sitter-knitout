@@ -8,20 +8,29 @@
         "named": true
       },
       {
+        "type": "knit_operation",
+        "named": true
+      },
+      {
         "type": "outhook_operation",
         "named": true
       }
     ]
   },
   {
-    "type": "carrier",
-    "named": true,
-    "fields": {}
-  },
-  {
     "type": "carrier_set",
     "named": true,
-    "fields": {}
+    "fields": {},
+    "children": {
+      "multiple": true,
+      "required": true,
+      "types": [
+        {
+          "type": "carrier_name",
+          "named": true
+        }
+      ]
+    }
   },
   {
     "type": "carriers_header",
@@ -99,6 +108,29 @@
       "types": [
         {
           "type": "carrier_set",
+          "named": true
+        }
+      ]
+    }
+  },
+  {
+    "type": "knit_operation",
+    "named": true,
+    "fields": {},
+    "children": {
+      "multiple": true,
+      "required": true,
+      "types": [
+        {
+          "type": "carrier_set",
+          "named": true
+        },
+        {
+          "type": "direction",
+          "named": true
+        },
+        {
+          "type": "needle",
           "named": true
         }
       ]
@@ -230,7 +262,23 @@
     "named": false
   },
   {
+    "type": "carrier",
+    "named": true
+  },
+  {
+    "type": "carrier_name",
+    "named": true
+  },
+  {
+    "type": "direction",
+    "named": true
+  },
+  {
     "type": "inhook",
+    "named": false
+  },
+  {
+    "type": "knit",
     "named": false
   },
   {
@@ -239,6 +287,10 @@
   },
   {
     "type": "machine_name",
+    "named": true
+  },
+  {
+    "type": "needle",
     "named": true
   },
   {

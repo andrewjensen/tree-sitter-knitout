@@ -269,11 +269,48 @@
       "members": [
         {
           "type": "SYMBOL",
+          "name": "knit_operation"
+        },
+        {
+          "type": "SYMBOL",
           "name": "inhook_operation"
         },
         {
           "type": "SYMBOL",
           "name": "outhook_operation"
+        }
+      ]
+    },
+    "knit_operation": {
+      "type": "SEQ",
+      "members": [
+        {
+          "type": "STRING",
+          "value": "knit"
+        },
+        {
+          "type": "PATTERN",
+          "value": "[ \t]+"
+        },
+        {
+          "type": "SYMBOL",
+          "name": "direction"
+        },
+        {
+          "type": "PATTERN",
+          "value": "[ \t]+"
+        },
+        {
+          "type": "SYMBOL",
+          "name": "needle"
+        },
+        {
+          "type": "PATTERN",
+          "value": "[ \t]+"
+        },
+        {
+          "type": "SYMBOL",
+          "name": "carrier_set"
         }
       ]
     },
@@ -311,9 +348,42 @@
         }
       ]
     },
-    "carrier_set": {
+    "direction": {
       "type": "PATTERN",
-      "value": "[A-Za-z0-9]+"
+      "value": "[+-]"
+    },
+    "needle": {
+      "type": "PATTERN",
+      "value": "(f|b|fs)?-?[0-9]+"
+    },
+    "carrier_set": {
+      "type": "SEQ",
+      "members": [
+        {
+          "type": "SYMBOL",
+          "name": "carrier_name"
+        },
+        {
+          "type": "REPEAT",
+          "content": {
+            "type": "SEQ",
+            "members": [
+              {
+                "type": "PATTERN",
+                "value": "[ \t]+"
+              },
+              {
+                "type": "SYMBOL",
+                "name": "carrier_name"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    "carrier_name": {
+      "type": "PATTERN",
+      "value": "[^,; ]+"
     }
   },
   "extras": [
