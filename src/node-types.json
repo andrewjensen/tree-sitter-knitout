@@ -230,15 +230,11 @@
     "named": false
   },
   {
-    "type": "-",
-    "named": false
-  },
-  {
     "type": ";",
     "named": false
   },
   {
-    "type": ";!",
+    "type": ";!knitout-",
     "named": false
   },
   {
@@ -279,10 +275,6 @@
   },
   {
     "type": "knit",
-    "named": false
-  },
-  {
-    "type": "knitout",
     "named": false
   },
   {

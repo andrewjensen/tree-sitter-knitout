@@ -35,8 +35,7 @@ export default grammar({
       ),
 
     // Version
-    knitout_version_header: ($) =>
-      seq(";!", "knitout", "-", $.version_number, NEWLINE),
+    knitout_version_header: ($) => seq(";!knitout-", $.version_number, NEWLINE),
     version_number: (_) => new RegExp("[0-9]+"),
 
     // Carriers

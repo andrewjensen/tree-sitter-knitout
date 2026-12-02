@@ -56,15 +56,7 @@
       "members": [
         {
           "type": "STRING",
-          "value": ";!"
-        },
-        {
-          "type": "STRING",
-          "value": "knitout"
-        },
-        {
-          "type": "STRING",
-          "value": "-"
+          "value": ";!knitout-"
         },
         {
           "type": "SYMBOL",
