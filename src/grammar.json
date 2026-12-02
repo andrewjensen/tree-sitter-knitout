@@ -261,7 +261,7 @@
       "members": [
         {
           "type": "SYMBOL",
-          "name": "knit_operation"
+          "name": "in_operation"
         },
         {
           "type": "SYMBOL",
@@ -269,7 +269,57 @@
         },
         {
           "type": "SYMBOL",
+          "name": "knit_operation"
+        },
+        {
+          "type": "SYMBOL",
+          "name": "out_operation"
+        },
+        {
+          "type": "SYMBOL",
           "name": "outhook_operation"
+        },
+        {
+          "type": "SYMBOL",
+          "name": "pause_operation"
+        },
+        {
+          "type": "SYMBOL",
+          "name": "releasehook_operation"
+        }
+      ]
+    },
+    "in_operation": {
+      "type": "SEQ",
+      "members": [
+        {
+          "type": "STRING",
+          "value": "in"
+        },
+        {
+          "type": "PATTERN",
+          "value": "[ \t]+"
+        },
+        {
+          "type": "SYMBOL",
+          "name": "carrier_set"
+        }
+      ]
+    },
+    "inhook_operation": {
+      "type": "SEQ",
+      "members": [
+        {
+          "type": "STRING",
+          "value": "inhook"
+        },
+        {
+          "type": "PATTERN",
+          "value": "[ \t]+"
+        },
+        {
+          "type": "SYMBOL",
+          "name": "carrier_set"
         }
       ]
     },
@@ -306,12 +356,12 @@
         }
       ]
     },
-    "inhook_operation": {
+    "out_operation": {
       "type": "SEQ",
       "members": [
         {
           "type": "STRING",
-          "value": "inhook"
+          "value": "out"
         },
         {
           "type": "PATTERN",
@@ -329,6 +379,27 @@
         {
           "type": "STRING",
           "value": "outhook"
+        },
+        {
+          "type": "PATTERN",
+          "value": "[ \t]+"
+        },
+        {
+          "type": "SYMBOL",
+          "name": "carrier_set"
+        }
+      ]
+    },
+    "pause_operation": {
+      "type": "STRING",
+      "value": "pause"
+    },
+    "releasehook_operation": {
+      "type": "SEQ",
+      "members": [
+        {
+          "type": "STRING",
+          "value": "releasehook"
         },
         {
           "type": "PATTERN",

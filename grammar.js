@@ -86,10 +86,16 @@ export default grammar({
     operation: ($) =>
       choice(
         // Full list of all operations
-        $.knit_operation,
+        $.in_operation,
         $.inhook_operation,
+        $.knit_operation,
+        $.out_operation,
         $.outhook_operation,
+        $.pause_operation,
+        $.releasehook_operation,
       ),
+    in_operation: ($) => seq("in", WHITESPACE, $.carrier_set),
+    inhook_operation: ($) => seq("inhook", WHITESPACE, $.carrier_set),
     knit_operation: ($) =>
       seq(
         "knit",
@@ -100,8 +106,10 @@ export default grammar({
         WHITESPACE,
         $.carrier_set,
       ),
-    inhook_operation: ($) => seq("inhook", WHITESPACE, $.carrier_set),
+    out_operation: ($) => seq("out", WHITESPACE, $.carrier_set),
     outhook_operation: ($) => seq("outhook", WHITESPACE, $.carrier_set),
+    pause_operation: (_) => "pause",
+    releasehook_operation: ($) => seq("releasehook", WHITESPACE, $.carrier_set),
 
     // Abstract types used by operations
 
