@@ -64,6 +64,11 @@
     }
   },
   {
+    "type": "comment",
+    "named": true,
+    "fields": {}
+  },
+  {
     "type": "comment_header",
     "named": true,
     "fields": {},
@@ -251,6 +256,10 @@
       "multiple": true,
       "required": true,
       "types": [
+        {
+          "type": "comment",
+          "named": true
+        },
         {
           "type": "comment_header",
           "named": true

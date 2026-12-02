@@ -1,0 +1,30 @@
+================================================================================
+comments after some operations
+================================================================================
+
+;!knitout-2
+
+inhook 5 ;comment number one
+knit + f1 A ;comment 2
+outhook 5 ;a third comment
+
+--------------------------------------------------------------------------------
+
+(program
+  (comment_header
+    (knitout_version_header
+      (version_number)))
+  (inhook_operation
+    (carrier_set
+      (carrier_name)))
+  (comment)
+  (knit_operation
+    (direction)
+    (needle)
+    (carrier_set
+      (carrier_name)))
+  (comment)
+  (outhook_operation
+    (carrier_set
+      (carrier_name)))
+  (comment))

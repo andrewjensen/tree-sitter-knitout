@@ -18,7 +18,12 @@ export default grammar({
   supertypes: ($) => [$.operation],
 
   rules: {
-    program: ($) => seq($.comment_header, repeat($.operation)),
+    program: ($) =>
+      seq(
+        // High-level structure
+        $.comment_header,
+        repeat(choice($.operation, $.comment)),
+      ),
 
     comment_header: ($) =>
       seq(
@@ -110,6 +115,9 @@ export default grammar({
     outhook_operation: ($) => seq("outhook", WHITESPACE, $.carrier_set),
     pause_operation: (_) => "pause",
     releasehook_operation: ($) => seq("releasehook", WHITESPACE, $.carrier_set),
+
+    // Comments
+    comment: (_) => seq(";", new RegExp("[^\n]*")),
 
     // Abstract types used by operations
 
