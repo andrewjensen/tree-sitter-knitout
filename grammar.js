@@ -114,12 +114,16 @@ export default grammar({
         $.in_operation,
         $.inhook_operation,
         $.knit_operation,
+        $.miss_operation,
         $.out_operation,
         $.outhook_operation,
         $.pause_operation,
         $.rack_operation,
         $.releasehook_operation,
+        $.split_operation,
         $.stitch_operation,
+        $.tuck_operation,
+        $.xfer_operation,
       ),
     amiss_operation: ($) => seq("amiss", WHITESPACE, $.needle),
     drop_operation: ($) => seq("drop", WHITESPACE, $.needle),
@@ -135,13 +139,47 @@ export default grammar({
         WHITESPACE,
         $.carrier_set,
       ),
+    miss_operation: ($) =>
+      seq(
+        "miss",
+        WHITESPACE,
+        $.direction,
+        WHITESPACE,
+        $.needle,
+        WHITESPACE,
+        $.carrier_set,
+      ),
     out_operation: ($) => seq("out", WHITESPACE, $.carrier_set),
     outhook_operation: ($) => seq("outhook", WHITESPACE, $.carrier_set),
     pause_operation: (_) => "pause",
     rack_operation: ($) => seq("rack", WHITESPACE, $.float_literal),
     releasehook_operation: ($) => seq("releasehook", WHITESPACE, $.carrier_set),
+    split_operation: ($) =>
+      seq(
+        "split",
+        WHITESPACE,
+        $.direction,
+        WHITESPACE,
+        $.needle,
+        WHITESPACE,
+        $.needle,
+        WHITESPACE,
+        $.carrier_set,
+      ),
     stitch_operation: ($) =>
       seq("stitch", WHITESPACE, $.float_literal, WHITESPACE, $.float_literal),
+    tuck_operation: ($) =>
+      seq(
+        "tuck",
+        WHITESPACE,
+        $.direction,
+        WHITESPACE,
+        $.needle,
+        WHITESPACE,
+        $.carrier_set,
+      ),
+    xfer_operation: ($) =>
+      seq("xfer", WHITESPACE, $.needle, WHITESPACE, $.needle),
 
     // Abstract types used by operations
 

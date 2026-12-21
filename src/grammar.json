@@ -354,6 +354,10 @@
         },
         {
           "type": "SYMBOL",
+          "name": "miss_operation"
+        },
+        {
+          "type": "SYMBOL",
           "name": "out_operation"
         },
         {
@@ -374,7 +378,19 @@
         },
         {
           "type": "SYMBOL",
+          "name": "split_operation"
+        },
+        {
+          "type": "SYMBOL",
           "name": "stitch_operation"
+        },
+        {
+          "type": "SYMBOL",
+          "name": "tuck_operation"
+        },
+        {
+          "type": "SYMBOL",
+          "name": "xfer_operation"
         }
       ]
     },
@@ -479,6 +495,39 @@
         }
       ]
     },
+    "miss_operation": {
+      "type": "SEQ",
+      "members": [
+        {
+          "type": "STRING",
+          "value": "miss"
+        },
+        {
+          "type": "PATTERN",
+          "value": "[ \t]+"
+        },
+        {
+          "type": "SYMBOL",
+          "name": "direction"
+        },
+        {
+          "type": "PATTERN",
+          "value": "[ \t]+"
+        },
+        {
+          "type": "SYMBOL",
+          "name": "needle"
+        },
+        {
+          "type": "PATTERN",
+          "value": "[ \t]+"
+        },
+        {
+          "type": "SYMBOL",
+          "name": "carrier_set"
+        }
+      ]
+    },
     "out_operation": {
       "type": "SEQ",
       "members": [
@@ -551,6 +600,47 @@
         }
       ]
     },
+    "split_operation": {
+      "type": "SEQ",
+      "members": [
+        {
+          "type": "STRING",
+          "value": "split"
+        },
+        {
+          "type": "PATTERN",
+          "value": "[ \t]+"
+        },
+        {
+          "type": "SYMBOL",
+          "name": "direction"
+        },
+        {
+          "type": "PATTERN",
+          "value": "[ \t]+"
+        },
+        {
+          "type": "SYMBOL",
+          "name": "needle"
+        },
+        {
+          "type": "PATTERN",
+          "value": "[ \t]+"
+        },
+        {
+          "type": "SYMBOL",
+          "name": "needle"
+        },
+        {
+          "type": "PATTERN",
+          "value": "[ \t]+"
+        },
+        {
+          "type": "SYMBOL",
+          "name": "carrier_set"
+        }
+      ]
+    },
     "stitch_operation": {
       "type": "SEQ",
       "members": [
@@ -573,6 +663,64 @@
         {
           "type": "SYMBOL",
           "name": "float_literal"
+        }
+      ]
+    },
+    "tuck_operation": {
+      "type": "SEQ",
+      "members": [
+        {
+          "type": "STRING",
+          "value": "tuck"
+        },
+        {
+          "type": "PATTERN",
+          "value": "[ \t]+"
+        },
+        {
+          "type": "SYMBOL",
+          "name": "direction"
+        },
+        {
+          "type": "PATTERN",
+          "value": "[ \t]+"
+        },
+        {
+          "type": "SYMBOL",
+          "name": "needle"
+        },
+        {
+          "type": "PATTERN",
+          "value": "[ \t]+"
+        },
+        {
+          "type": "SYMBOL",
+          "name": "carrier_set"
+        }
+      ]
+    },
+    "xfer_operation": {
+      "type": "SEQ",
+      "members": [
+        {
+          "type": "STRING",
+          "value": "xfer"
+        },
+        {
+          "type": "PATTERN",
+          "value": "[ \t]+"
+        },
+        {
+          "type": "SYMBOL",
+          "name": "needle"
+        },
+        {
+          "type": "PATTERN",
+          "value": "[ \t]+"
+        },
+        {
+          "type": "SYMBOL",
+          "name": "needle"
         }
       ]
     },

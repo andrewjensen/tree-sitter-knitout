@@ -24,6 +24,10 @@
         "named": true
       },
       {
+        "type": "miss_operation",
+        "named": true
+      },
+      {
         "type": "out_operation",
         "named": true
       },
@@ -44,7 +48,19 @@
         "named": true
       },
       {
+        "type": "split_operation",
+        "named": true
+      },
+      {
         "type": "stitch_operation",
+        "named": true
+      },
+      {
+        "type": "tuck_operation",
+        "named": true
+      },
+      {
+        "type": "xfer_operation",
         "named": true
       }
     ]
@@ -244,6 +260,29 @@
     }
   },
   {
+    "type": "miss_operation",
+    "named": true,
+    "fields": {},
+    "children": {
+      "multiple": true,
+      "required": true,
+      "types": [
+        {
+          "type": "carrier_set",
+          "named": true
+        },
+        {
+          "type": "direction",
+          "named": true
+        },
+        {
+          "type": "needle",
+          "named": true
+        }
+      ]
+    }
+  },
+  {
     "type": "out_operation",
     "named": true,
     "fields": {},
@@ -343,6 +382,29 @@
     }
   },
   {
+    "type": "split_operation",
+    "named": true,
+    "fields": {},
+    "children": {
+      "multiple": true,
+      "required": true,
+      "types": [
+        {
+          "type": "carrier_set",
+          "named": true
+        },
+        {
+          "type": "direction",
+          "named": true
+        },
+        {
+          "type": "needle",
+          "named": true
+        }
+      ]
+    }
+  },
+  {
     "type": "stitch_operation",
     "named": true,
     "fields": {},
@@ -358,9 +420,47 @@
     }
   },
   {
+    "type": "tuck_operation",
+    "named": true,
+    "fields": {},
+    "children": {
+      "multiple": true,
+      "required": true,
+      "types": [
+        {
+          "type": "carrier_set",
+          "named": true
+        },
+        {
+          "type": "direction",
+          "named": true
+        },
+        {
+          "type": "needle",
+          "named": true
+        }
+      ]
+    }
+  },
+  {
     "type": "version_number",
     "named": true,
     "fields": {}
+  },
+  {
+    "type": "xfer_operation",
+    "named": true,
+    "fields": {},
+    "children": {
+      "multiple": true,
+      "required": true,
+      "types": [
+        {
+          "type": "needle",
+          "named": true
+        }
+      ]
+    }
   },
   {
     "type": "\n",
@@ -443,6 +543,10 @@
     "named": true
   },
   {
+    "type": "miss",
+    "named": false
+  },
+  {
     "type": "needle",
     "named": true
   },
@@ -471,7 +575,19 @@
     "named": false
   },
   {
+    "type": "split",
+    "named": false
+  },
+  {
     "type": "stitch",
+    "named": false
+  },
+  {
+    "type": "tuck",
+    "named": false
+  },
+  {
+    "type": "xfer",
     "named": false
   }
 ]
