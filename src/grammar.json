@@ -12,49 +12,8 @@
         {
           "type": "REPEAT",
           "content": {
-            "type": "SEQ",
-            "members": [
-              {
-                "type": "CHOICE",
-                "members": [
-                  {
-                    "type": "SYMBOL",
-                    "name": "operation"
-                  },
-                  {
-                    "type": "BLANK"
-                  }
-                ]
-              },
-              {
-                "type": "CHOICE",
-                "members": [
-                  {
-                    "type": "PATTERN",
-                    "value": "[ \t]+"
-                  },
-                  {
-                    "type": "BLANK"
-                  }
-                ]
-              },
-              {
-                "type": "CHOICE",
-                "members": [
-                  {
-                    "type": "SYMBOL",
-                    "name": "comment"
-                  },
-                  {
-                    "type": "BLANK"
-                  }
-                ]
-              },
-              {
-                "type": "STRING",
-                "value": "\n"
-              }
-            ]
+            "type": "SYMBOL",
+            "name": "_operation_line"
           }
         }
       ]
@@ -117,8 +76,15 @@
       "type": "SEQ",
       "members": [
         {
-          "type": "STRING",
-          "value": ";;"
+          "type": "TOKEN",
+          "content": {
+            "type": "PREC",
+            "value": 1,
+            "content": {
+              "type": "STRING",
+              "value": ";;"
+            }
+          }
         },
         {
           "type": "STRING",
@@ -214,8 +180,15 @@
       "type": "SEQ",
       "members": [
         {
-          "type": "STRING",
-          "value": ";;"
+          "type": "TOKEN",
+          "content": {
+            "type": "PREC",
+            "value": 1,
+            "content": {
+              "type": "STRING",
+              "value": ";;"
+            }
+          }
         },
         {
           "type": "STRING",
@@ -243,8 +216,15 @@
       "type": "SEQ",
       "members": [
         {
-          "type": "STRING",
-          "value": ";;"
+          "type": "TOKEN",
+          "content": {
+            "type": "PREC",
+            "value": 1,
+            "content": {
+              "type": "STRING",
+              "value": ";;"
+            }
+          }
         },
         {
           "type": "STRING",
@@ -272,8 +252,15 @@
       "type": "SEQ",
       "members": [
         {
-          "type": "STRING",
-          "value": ";;"
+          "type": "TOKEN",
+          "content": {
+            "type": "PREC",
+            "value": 1,
+            "content": {
+              "type": "STRING",
+              "value": ";;"
+            }
+          }
         },
         {
           "type": "STRING",
@@ -296,6 +283,51 @@
     "gauge": {
       "type": "PATTERN",
       "value": "[0-9]+"
+    },
+    "_operation_line": {
+      "type": "SEQ",
+      "members": [
+        {
+          "type": "CHOICE",
+          "members": [
+            {
+              "type": "SYMBOL",
+              "name": "operation"
+            },
+            {
+              "type": "BLANK"
+            }
+          ]
+        },
+        {
+          "type": "CHOICE",
+          "members": [
+            {
+              "type": "PATTERN",
+              "value": "[ \t]+"
+            },
+            {
+              "type": "BLANK"
+            }
+          ]
+        },
+        {
+          "type": "CHOICE",
+          "members": [
+            {
+              "type": "SYMBOL",
+              "name": "comment"
+            },
+            {
+              "type": "BLANK"
+            }
+          ]
+        },
+        {
+          "type": "STRING",
+          "value": "\n"
+        }
+      ]
     },
     "operation": {
       "type": "CHOICE",
@@ -452,22 +484,6 @@
         }
       ]
     },
-    "comment": {
-      "type": "TOKEN",
-      "content": {
-        "type": "SEQ",
-        "members": [
-          {
-            "type": "STRING",
-            "value": ";"
-          },
-          {
-            "type": "PATTERN",
-            "value": "[^\\n]*"
-          }
-        ]
-      }
-    },
     "direction": {
       "type": "PATTERN",
       "value": "[+-]"
@@ -508,6 +524,22 @@
     "carrier_name": {
       "type": "PATTERN",
       "value": "[^,; ]+"
+    },
+    "comment": {
+      "type": "TOKEN",
+      "content": {
+        "type": "SEQ",
+        "members": [
+          {
+            "type": "STRING",
+            "value": ";"
+          },
+          {
+            "type": "PATTERN",
+            "value": "[^\\n]*"
+          }
+        ]
+      }
     }
   },
   "extras": [],

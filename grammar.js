@@ -19,21 +19,12 @@ export default grammar({
 
   extras: ($) => [],
 
-  // conflicts: ($) => [[$.carrier_set]],
-
   rules: {
     program: ($) =>
       seq(
         // High-level structure
         $.comment_header,
-        repeat(
-          seq(
-            optional($.operation),
-            optional(WHITESPACE),
-            optional($.comment),
-            NEWLINE,
-          ),
-        ),
+        repeat($._operation_line),
       ),
 
     comment_header: ($) =>
@@ -58,7 +49,7 @@ export default grammar({
     // Carriers
     carriers_header: ($) =>
       seq(
-        SIGIL_COMMENT_HEADER_LINE_START,
+        token(prec(1, SIGIL_COMMENT_HEADER_LINE_START)),
         "Carriers:",
         WHITESPACE,
         choice(space_separated_carriers($), complex_carriers($)),
@@ -69,7 +60,7 @@ export default grammar({
     // Position
     position_header: ($) =>
       seq(
-        SIGIL_COMMENT_HEADER_LINE_START,
+        token(prec(1, SIGIL_COMMENT_HEADER_LINE_START)),
         "Position:",
         WHITESPACE,
         $.position,
@@ -80,7 +71,7 @@ export default grammar({
     // Machine
     machine_header: ($) =>
       seq(
-        SIGIL_COMMENT_HEADER_LINE_START,
+        token(prec(1, SIGIL_COMMENT_HEADER_LINE_START)),
         "Machine:",
         WHITESPACE,
         $.machine_name,
@@ -91,7 +82,7 @@ export default grammar({
     // Gauge
     gauge_header: ($) =>
       seq(
-        SIGIL_COMMENT_HEADER_LINE_START,
+        token(prec(1, SIGIL_COMMENT_HEADER_LINE_START)),
         "Gauge:",
         WHITESPACE,
         $.gauge,
@@ -100,6 +91,13 @@ export default grammar({
     gauge: (_) => new RegExp("[0-9]+"),
 
     // Operations
+    _operation_line: ($) =>
+      seq(
+        optional($.operation),
+        optional(WHITESPACE),
+        optional($.comment),
+        NEWLINE,
+      ),
     operation: ($) =>
       choice(
         // Full list of all operations
@@ -128,9 +126,6 @@ export default grammar({
     pause_operation: (_) => "pause",
     releasehook_operation: ($) => seq("releasehook", WHITESPACE, $.carrier_set),
 
-    // Comments
-    comment: (_) => token(seq(";", new RegExp("[^\n]*"))),
-
     // Abstract types used by operations
 
     direction: (_) => new RegExp("[+-]"),
@@ -143,6 +138,9 @@ export default grammar({
         seq($.carrier_name, repeat(seq(WHITESPACE, $.carrier_name))),
       ),
     carrier_name: (_) => new RegExp("[^,; ]+"),
+
+    // Comments
+    comment: (_) => token(seq(";", new RegExp("[^\n]*"))),
   },
 });
 
