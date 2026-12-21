@@ -137,6 +137,10 @@
         {
           "type": "position_header",
           "named": true
+        },
+        {
+          "type": "yarn_header",
+          "named": true
         }
       ]
     }
@@ -463,11 +467,38 @@
     }
   },
   {
+    "type": "yarn_header",
+    "named": true,
+    "fields": {},
+    "children": {
+      "multiple": true,
+      "required": true,
+      "types": [
+        {
+          "type": "carrier_name",
+          "named": true
+        },
+        {
+          "type": "color_name",
+          "named": true
+        },
+        {
+          "type": "yarn_type",
+          "named": true
+        }
+      ]
+    }
+  },
+  {
     "type": "\n",
     "named": false
   },
   {
     "type": ",",
+    "named": false
+  },
+  {
+    "type": ":",
     "named": false
   },
   {
@@ -499,6 +530,10 @@
     "named": false
   },
   {
+    "type": "Yarn-",
+    "named": false
+  },
+  {
     "type": "amiss",
     "named": false
   },
@@ -508,6 +543,10 @@
   },
   {
     "type": "carrier_name",
+    "named": true
+  },
+  {
+    "type": "color_name",
     "named": true
   },
   {
@@ -589,5 +628,9 @@
   {
     "type": "xfer",
     "named": false
+  },
+  {
+    "type": "yarn_type",
+    "named": true
   }
 ]

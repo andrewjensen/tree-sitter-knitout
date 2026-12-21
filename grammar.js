@@ -46,6 +46,7 @@ export default grammar({
             $.position_header,
             $.machine_header,
             $.gauge_header,
+            $.yarn_header,
           ),
         ),
       ),
@@ -97,6 +98,20 @@ export default grammar({
         NEWLINE,
       ),
     gauge: (_) => new RegExp("[0-9]+"),
+
+    // Yarn
+    yarn_header: ($) =>
+      seq(
+        token(prec(1, SIGIL_COMMENT_HEADER_LINE_START)),
+        "Yarn-",
+        $.carrier_name,
+        ":",
+        WHITESPACE,
+        $.yarn_type,
+        WHITESPACE,
+        $.color_name,
+        NEWLINE,
+      ),
 
     // Operations
     _operation_line: ($) =>
@@ -189,9 +204,13 @@ export default grammar({
 
     carrier_set: ($) =>
       seq($.carrier_name, repeat(seq(WHITESPACE, $.carrier_name))),
-    carrier_name: (_) => new RegExp("[^,; \\n]+"),
+    carrier_name: (_) => new RegExp("[^,;: \\n]+"),
 
     float_literal: (_) => new RegExp("-?[0-9]+(\\.[0-9]+)?"),
+
+    yarn_type: (_) => new RegExp("[-\\w]+"),
+
+    color_name: (_) => new RegExp("\\w+"),
 
     // Comments
     comment: (_) => token(seq(";", new RegExp("[^\\n]*"))),

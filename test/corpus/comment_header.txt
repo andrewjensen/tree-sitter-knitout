@@ -116,3 +116,20 @@ Gauge
     (knitout_version_header
       (version_number))
     (gauge_header (gauge))))
+
+================================================================================
+Yarn
+================================================================================
+;!knitout-2
+;;Yarn-5: 50-50 Rust
+
+--------------------------------------------------------------------------------
+
+(program
+  (comment_header
+    (knitout_version_header
+      (version_number))
+    (yarn_header
+      (carrier_name)
+      (yarn_type)
+      (color_name))))
