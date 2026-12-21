@@ -19,6 +19,12 @@ export default grammar({
 
   extras: ($) => [],
 
+  // Handles the trailing whitespace after a carrier name:
+  //   carrierA carrierB
+  // vs:
+  //   carrierA ;some comment
+  conflicts: ($) => [[$.carrier_set]],
+
   rules: {
     program: ($) =>
       seq(
@@ -133,11 +139,8 @@ export default grammar({
     needle: (_) => new RegExp("(f|b|fs)?-?[0-9]+"),
 
     carrier_set: ($) =>
-      prec.left(
-        1,
-        seq($.carrier_name, repeat(seq(WHITESPACE, $.carrier_name))),
-      ),
-    carrier_name: (_) => new RegExp("[^,; ]+"),
+      seq($.carrier_name, repeat(seq(WHITESPACE, $.carrier_name))),
+    carrier_name: (_) => new RegExp("[^,; \\n]+"),
 
     // Comments
     comment: (_) => token(seq(";", new RegExp("[^\n]*"))),

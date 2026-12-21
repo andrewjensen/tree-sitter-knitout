@@ -493,37 +493,33 @@
       "value": "(f|b|fs)?-?[0-9]+"
     },
     "carrier_set": {
-      "type": "PREC_LEFT",
-      "value": 1,
-      "content": {
-        "type": "SEQ",
-        "members": [
-          {
-            "type": "SYMBOL",
-            "name": "carrier_name"
-          },
-          {
-            "type": "REPEAT",
-            "content": {
-              "type": "SEQ",
-              "members": [
-                {
-                  "type": "PATTERN",
-                  "value": "[ \t]+"
-                },
-                {
-                  "type": "SYMBOL",
-                  "name": "carrier_name"
-                }
-              ]
-            }
+      "type": "SEQ",
+      "members": [
+        {
+          "type": "SYMBOL",
+          "name": "carrier_name"
+        },
+        {
+          "type": "REPEAT",
+          "content": {
+            "type": "SEQ",
+            "members": [
+              {
+                "type": "PATTERN",
+                "value": "[ \t]+"
+              },
+              {
+                "type": "SYMBOL",
+                "name": "carrier_name"
+              }
+            ]
           }
-        ]
-      }
+        }
+      ]
     },
     "carrier_name": {
       "type": "PATTERN",
-      "value": "[^,; ]+"
+      "value": "[^,; \\n]+"
     },
     "comment": {
       "type": "TOKEN",
@@ -543,7 +539,11 @@
     }
   },
   "extras": [],
-  "conflicts": [],
+  "conflicts": [
+    [
+      "carrier_set"
+    ]
+  ],
   "precedences": [],
   "externals": [],
   "inline": [],
