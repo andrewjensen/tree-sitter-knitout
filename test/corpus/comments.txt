@@ -28,3 +28,22 @@ outhook 5 ;a third comment
     (carrier_set
       (carrier_name)))
   (comment))
+
+================================================================================
+comment with no leading whitespace
+================================================================================
+
+;!knitout-2
+
+inhook 5;a comment goes here
+
+--------------------------------------------------------------------------------
+
+(program
+  (comment_header
+    (knitout_version_header
+      (version_number)))
+  (inhook_operation
+    (carrier_set
+      (carrier_name)))
+  (comment))

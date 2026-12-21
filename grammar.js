@@ -17,17 +17,29 @@ export default grammar({
 
   supertypes: ($) => [$.operation],
 
+  extras: ($) => [],
+
+  // conflicts: ($) => [[$.carrier_set]],
+
   rules: {
     program: ($) =>
       seq(
         // High-level structure
         $.comment_header,
-        repeat(choice($.operation, $.comment)),
+        repeat(
+          seq(
+            optional($.operation),
+            optional(WHITESPACE),
+            optional($.comment),
+            NEWLINE,
+          ),
+        ),
       ),
 
     comment_header: ($) =>
       seq(
         $.knitout_version_header,
+        NEWLINE,
         repeat(
           choice(
             // Other headers
@@ -40,7 +52,7 @@ export default grammar({
       ),
 
     // Version
-    knitout_version_header: ($) => seq(";!knitout-", $.version_number, NEWLINE),
+    knitout_version_header: ($) => seq(";!knitout-", $.version_number),
     version_number: (_) => new RegExp("[0-9]+"),
 
     // Carriers
@@ -117,7 +129,7 @@ export default grammar({
     releasehook_operation: ($) => seq("releasehook", WHITESPACE, $.carrier_set),
 
     // Comments
-    comment: (_) => seq(";", new RegExp("[^\n]*")),
+    comment: (_) => token(seq(";", new RegExp("[^\n]*"))),
 
     // Abstract types used by operations
 
@@ -126,7 +138,10 @@ export default grammar({
     needle: (_) => new RegExp("(f|b|fs)?-?[0-9]+"),
 
     carrier_set: ($) =>
-      seq($.carrier_name, repeat(seq(WHITESPACE, $.carrier_name))),
+      prec.left(
+        1,
+        seq($.carrier_name, repeat(seq(WHITESPACE, $.carrier_name))),
+      ),
     carrier_name: (_) => new RegExp("[^,; ]+"),
   },
 });
