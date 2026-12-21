@@ -2,6 +2,8 @@
  * @file Grammar for the Knitout language for controlling knitting machines
  * @author Andrew Jensen <andrewjensen90@gmail.com>
  * @license MIT
+ *
+ * Official grammar reference: https://textiles-lab.github.io/knitout/knitout.html
  */
 
 /// <reference types="tree-sitter-cli/dsl" />
@@ -107,14 +109,20 @@ export default grammar({
     operation: ($) =>
       choice(
         // Full list of all operations
+        $.amiss_operation,
+        $.drop_operation,
         $.in_operation,
         $.inhook_operation,
         $.knit_operation,
         $.out_operation,
         $.outhook_operation,
         $.pause_operation,
+        $.rack_operation,
         $.releasehook_operation,
+        $.stitch_operation,
       ),
+    amiss_operation: ($) => seq("amiss", WHITESPACE, $.needle),
+    drop_operation: ($) => seq("drop", WHITESPACE, $.needle),
     in_operation: ($) => seq("in", WHITESPACE, $.carrier_set),
     inhook_operation: ($) => seq("inhook", WHITESPACE, $.carrier_set),
     knit_operation: ($) =>
@@ -130,7 +138,10 @@ export default grammar({
     out_operation: ($) => seq("out", WHITESPACE, $.carrier_set),
     outhook_operation: ($) => seq("outhook", WHITESPACE, $.carrier_set),
     pause_operation: (_) => "pause",
+    rack_operation: ($) => seq("rack", WHITESPACE, $.float_literal),
     releasehook_operation: ($) => seq("releasehook", WHITESPACE, $.carrier_set),
+    stitch_operation: ($) =>
+      seq("stitch", WHITESPACE, $.float_literal, WHITESPACE, $.float_literal),
 
     // Abstract types used by operations
 
@@ -142,8 +153,10 @@ export default grammar({
       seq($.carrier_name, repeat(seq(WHITESPACE, $.carrier_name))),
     carrier_name: (_) => new RegExp("[^,; \\n]+"),
 
+    float_literal: (_) => new RegExp("-?[0-9]+(\\.[0-9]+)?"),
+
     // Comments
-    comment: (_) => token(seq(";", new RegExp("[^\n]*"))),
+    comment: (_) => token(seq(";", new RegExp("[^\\n]*"))),
   },
 });
 

@@ -334,6 +334,14 @@
       "members": [
         {
           "type": "SYMBOL",
+          "name": "amiss_operation"
+        },
+        {
+          "type": "SYMBOL",
+          "name": "drop_operation"
+        },
+        {
+          "type": "SYMBOL",
           "name": "in_operation"
         },
         {
@@ -358,7 +366,49 @@
         },
         {
           "type": "SYMBOL",
+          "name": "rack_operation"
+        },
+        {
+          "type": "SYMBOL",
           "name": "releasehook_operation"
+        },
+        {
+          "type": "SYMBOL",
+          "name": "stitch_operation"
+        }
+      ]
+    },
+    "amiss_operation": {
+      "type": "SEQ",
+      "members": [
+        {
+          "type": "STRING",
+          "value": "amiss"
+        },
+        {
+          "type": "PATTERN",
+          "value": "[ \t]+"
+        },
+        {
+          "type": "SYMBOL",
+          "name": "needle"
+        }
+      ]
+    },
+    "drop_operation": {
+      "type": "SEQ",
+      "members": [
+        {
+          "type": "STRING",
+          "value": "drop"
+        },
+        {
+          "type": "PATTERN",
+          "value": "[ \t]+"
+        },
+        {
+          "type": "SYMBOL",
+          "name": "needle"
         }
       ]
     },
@@ -467,6 +517,23 @@
       "type": "STRING",
       "value": "pause"
     },
+    "rack_operation": {
+      "type": "SEQ",
+      "members": [
+        {
+          "type": "STRING",
+          "value": "rack"
+        },
+        {
+          "type": "PATTERN",
+          "value": "[ \t]+"
+        },
+        {
+          "type": "SYMBOL",
+          "name": "float_literal"
+        }
+      ]
+    },
     "releasehook_operation": {
       "type": "SEQ",
       "members": [
@@ -481,6 +548,31 @@
         {
           "type": "SYMBOL",
           "name": "carrier_set"
+        }
+      ]
+    },
+    "stitch_operation": {
+      "type": "SEQ",
+      "members": [
+        {
+          "type": "STRING",
+          "value": "stitch"
+        },
+        {
+          "type": "PATTERN",
+          "value": "[ \t]+"
+        },
+        {
+          "type": "SYMBOL",
+          "name": "float_literal"
+        },
+        {
+          "type": "PATTERN",
+          "value": "[ \t]+"
+        },
+        {
+          "type": "SYMBOL",
+          "name": "float_literal"
         }
       ]
     },
@@ -520,6 +612,10 @@
     "carrier_name": {
       "type": "PATTERN",
       "value": "[^,; \\n]+"
+    },
+    "float_literal": {
+      "type": "PATTERN",
+      "value": "-?[0-9]+(\\.[0-9]+)?"
     },
     "comment": {
       "type": "TOKEN",
