@@ -1,7 +1,7 @@
 cmake_minimum_required(VERSION 3.13)
 
 project(tree-sitter-knitout
-        VERSION "0.1.0"
+        VERSION "0.1.1"
         DESCRIPTION "Grammar for the Knitout language for controlling knitting machines"
         HOMEPAGE_URL "https://github.com/tree-sitter/tree-sitter-knitout"
         LANGUAGES C)

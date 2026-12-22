@@ -1,6 +1,6 @@
 LANGUAGE_NAME := tree-sitter-knitout
 HOMEPAGE_URL := https://github.com/tree-sitter/tree-sitter-knitout
-VERSION := 0.1.0
+VERSION := 0.1.1
 DESCRIPTION := Grammar for the Knitout language for controlling knitting machines
 
 # repository
