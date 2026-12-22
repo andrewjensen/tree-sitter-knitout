@@ -133,3 +133,40 @@ Yarn
       (carrier_name)
       (yarn_type)
       (color_name))))
+
+================================================================================
+Full comment header
+================================================================================
+;!knitout-2
+;;Machine: SWG091N2
+;;Gauge: 15
+;;Yarn-5: 50-50 Rust
+;;Carriers: 1 2 3 4 5 6 7 8 9 10
+;;Position: Right
+
+--------------------------------------------------------------------------------
+
+(program
+  (comment_header
+    (knitout_version_header
+      (version_number))
+    (machine_header
+      (machine_name))
+    (gauge_header (gauge))
+    (yarn_header
+      (carrier_name)
+      (yarn_type)
+      (color_name))
+    (carriers_header
+      (carrier)
+      (carrier)
+      (carrier)
+      (carrier)
+      (carrier)
+      (carrier)
+      (carrier)
+      (carrier)
+      (carrier)
+      (carrier))
+    (position_header
+      (position))))
