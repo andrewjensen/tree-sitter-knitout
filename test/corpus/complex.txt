@@ -1,0 +1,241 @@
+================================================================================
+Full example file from the grammar document
+================================================================================
+;!knitout-2
+;;Machine: SWG091N2
+;;Gauge: 15
+;;Yarn-5: 50-50 Rust
+;;Carriers: 1 2 3 4 5 6 7 8 9 10
+;;Position: Right
+
+inhook 5
+
+tuck - f10 5
+tuck - f8 5
+tuck - f6 5
+tuck - f4 5
+tuck - f2 5
+tuck + f1 5
+tuck + f3 5
+tuck + f5 5
+tuck + f7 5
+tuck + f9 5
+
+releasehook 5
+
+knit - f10 5
+knit - f9 5
+knit - f8 5
+knit - f7 5
+knit - f6 5
+knit - f5 5
+knit - f4 5
+knit - f3 5
+knit - f2 5
+knit - f1 5
+
+knit + f1 5
+knit + f2 5
+knit + f3 5
+knit + f4 5
+knit + f5 5
+knit + f6 5
+knit + f7 5
+knit + f8 5
+knit + f9 5
+knit + f10 5
+
+outhook 5
+
+--------------------------------------------------------------------------------
+(program
+
+  (comment_header
+    (knitout_version_header
+      (version_number))
+    (machine_header
+      (machine_name))
+    (gauge_header
+      (gauge))
+    (yarn_header
+      (carrier_name)
+      (yarn_type)
+      (color_name))
+    (carriers_header
+      (carrier)
+      (carrier)
+      (carrier)
+      (carrier)
+      (carrier)
+      (carrier)
+      (carrier)
+      (carrier)
+      (carrier)
+      (carrier))
+    (position_header
+      (position)))
+
+  (inhook_operation
+    (carrier_set
+      (carrier_name)))
+
+  (tuck_operation
+    (direction)
+    (needle)
+    (carrier_set
+      (carrier_name)))
+  (tuck_operation
+    (direction)
+    (needle)
+    (carrier_set
+      (carrier_name)))
+  (tuck_operation
+    (direction)
+    (needle)
+    (carrier_set
+      (carrier_name)))
+  (tuck_operation
+    (direction)
+    (needle)
+    (carrier_set
+      (carrier_name)))
+  (tuck_operation
+    (direction)
+    (needle)
+    (carrier_set
+      (carrier_name)))
+  (tuck_operation
+    (direction)
+    (needle)
+    (carrier_set
+      (carrier_name)))
+  (tuck_operation
+    (direction)
+    (needle)
+    (carrier_set
+      (carrier_name)))
+  (tuck_operation
+    (direction)
+    (needle)
+    (carrier_set
+      (carrier_name)))
+  (tuck_operation
+    (direction)
+    (needle)
+    (carrier_set
+      (carrier_name)))
+  (tuck_operation
+    (direction)
+    (needle)
+    (carrier_set
+      (carrier_name)))
+
+  (releasehook_operation
+    (carrier_set
+      (carrier_name)))
+
+  (knit_operation
+    (direction)
+    (needle)
+    (carrier_set
+      (carrier_name)))
+  (knit_operation
+    (direction)
+    (needle)
+    (carrier_set
+      (carrier_name)))
+  (knit_operation
+    (direction)
+    (needle)
+    (carrier_set
+      (carrier_name)))
+  (knit_operation
+    (direction)
+    (needle)
+    (carrier_set
+      (carrier_name)))
+  (knit_operation
+    (direction)
+    (needle)
+    (carrier_set
+      (carrier_name)))
+  (knit_operation
+    (direction)
+    (needle)
+    (carrier_set
+      (carrier_name)))
+  (knit_operation
+    (direction)
+    (needle)
+    (carrier_set
+      (carrier_name)))
+  (knit_operation
+    (direction)
+    (needle)
+    (carrier_set
+      (carrier_name)))
+  (knit_operation
+    (direction)
+    (needle)
+    (carrier_set
+      (carrier_name)))
+  (knit_operation
+    (direction)
+    (needle)
+    (carrier_set
+      (carrier_name)))
+
+  (knit_operation
+    (direction)
+    (needle)
+    (carrier_set
+      (carrier_name)))
+  (knit_operation
+    (direction)
+    (needle)
+    (carrier_set
+      (carrier_name)))
+  (knit_operation
+    (direction)
+    (needle)
+    (carrier_set
+      (carrier_name)))
+  (knit_operation
+    (direction)
+    (needle)
+    (carrier_set
+      (carrier_name)))
+  (knit_operation
+    (direction)
+    (needle)
+    (carrier_set
+      (carrier_name)))
+  (knit_operation
+    (direction)
+    (needle)
+    (carrier_set
+      (carrier_name)))
+  (knit_operation
+    (direction)
+    (needle)
+    (carrier_set
+      (carrier_name)))
+  (knit_operation
+    (direction)
+    (needle)
+    (carrier_set
+      (carrier_name)))
+  (knit_operation
+    (direction)
+    (needle)
+    (carrier_set
+      (carrier_name)))
+  (knit_operation
+    (direction)
+    (needle)
+    (carrier_set
+      (carrier_name)))
+
+  (outhook_operation
+    (carrier_set
+      (carrier_name))))
